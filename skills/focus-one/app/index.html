@@ -15,7 +15,7 @@
   :root {
     --bg: #D8D8D8; --paper: #F5F6F7; --frame: #BBBBBB; --ink: #1F2933; --muted: #767676; --line: #DBDBDB;
     --title-bg: #9F9F9F; --title-ink: #161616; --hover: rgba(102, 102, 102, .08); --select: rgba(41, 107, 158, .2);
-    --simple: #9F5526; --learning: #90518B; --log: #00797A; --primary: #296B9E; --ai: #296B9E; --run: #C9822F; --question: #5B7FA6; --idea: #357950;
+    --simple: #9F5526; --learning: #90518B; --log: #00797A; --primary: #296B9E; --ai: #296B9E; --run: #C9822F; --question: #5B7FA6; --idea: #357950; --meeting: #A8475B;
     --navy: #1D4E75; --on-accent: #fff; --warn-bg: #F6E3B4; --warn-line: #C9822F;
     --bevel-dark: rgba(72, 72, 72, .55); --bevel-light: rgba(255, 255, 255, .85);
     --toast-bg: #4B4B4B; --toast-ink: #F5F6F7;
@@ -24,7 +24,7 @@
     :root {
       --bg: #040404; --paper: #121212; --frame: #2E2E2E; --ink: #B6B6B6; --muted: #848484; --line: #222222;
       --title-bg: #191919; --title-ink: #C3C3C3; --hover: rgba(162, 162, 162, .08); --select: rgba(111, 168, 214, .25);
-      --simple: #EFA880; --learning: #DFA3D9; --log: #62CFCE; --primary: #6FA8D6; --ai: #6FA8D6; --run: #E9A85C; --question: #8FAACC; --idea: #8BC8A0;
+      --simple: #EFA880; --learning: #DFA3D9; --log: #62CFCE; --primary: #6FA8D6; --ai: #6FA8D6; --run: #E9A85C; --question: #8FAACC; --idea: #8BC8A0; --meeting: #E494A4;
       --navy: #9CC8EE; --on-accent: #00101C; --warn-bg: #2E2414; --warn-line: #9C7032;
       --bevel-dark: rgba(0, 0, 0, .65); --bevel-light: rgba(174, 174, 174, .16);
       --toast-bg: #2E2E2E; --toast-ink: #EBEBEB;
@@ -112,6 +112,7 @@
   ol.entries .chip.run { color: var(--run); }
   ol.entries .chip.question { color: var(--question); }
   ol.entries .chip.idea { color: var(--idea); }
+  ol.entries .chip.meeting { color: var(--meeting); }
   ol.entries .chip.none { color: var(--muted); border-style: dashed; }
   ol.entries select.kind { font-size: 12px; padding: 1px 2px; }
   ol.entries .txt { min-width: 0; overflow-wrap: anywhere; }
@@ -122,6 +123,7 @@
   ol.entries .acts { visibility: hidden; display: inline-flex; gap: 6px; margin-left: 6px; }
   ol.entries .acts button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 0; }
   ol.entries .acts button:hover { color: var(--primary); }
+  ol.entries .acts button.stop { visibility: visible; color: var(--log); border: 1px solid currentColor; border-radius: 4px; padding: 0 6px; }
   ol.entries li:hover .acts, ol.entries li:focus-within .acts, ol.entries li.editing .acts { visibility: visible; }
   .compose { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--frame); flex-wrap: wrap; }
   select.kind { flex: none; font: inherit; font-size: 12px; color: var(--ink); background: var(--paper);
@@ -140,6 +142,9 @@
   }
   .pad-head button.ghost { align-self: center; display: inline-flex; align-items: center; gap: 4px; }
   .pad-head button.ghost:disabled { opacity: .5; cursor: default; }
+  .pad-head button.todo b { font-size: 11px; color: var(--muted); }
+  .pad-head button.todo[aria-pressed="true"] { box-shadow: var(--bevel-in); }
+  .pad-head button.todo[aria-pressed="true"] b { color: var(--accent); }
   .pad-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .pad-head h2 { font-size: 15px; margin: 0; color: var(--accent); }
   .pad-head .hint { flex: 1; font-size: 12px; color: var(--muted); }
@@ -203,7 +208,7 @@
   }
   #toast.on { opacity: .95; }
 
-  /* Session tabs: each session runs in a terminal inside this page (Windows) */
+  /* Session tabs: each session runs in a terminal inside this page */
   nav#tabs {
     position: sticky; top: 0; z-index: 5; display: none; align-items: flex-end; gap: 4px;
     overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding: 8px 16px 0;
@@ -289,7 +294,7 @@
   </section>
 
   <section class="pad log" id="log">
-    <div class="pad-head"><h2>업무로그</h2><span class="hint">지금 무엇을 하고 있는지 시간과 함께 기록 · 오늘 기록만 표시 · <span class="logfile">업무로그 폴더의 날짜.md</span>에 자동 저장 · 태그를 고르지 않은 기록은 1시간마다 자동으로 태그</span><button class="ghost tag" title="태그 없는 기록에 지금 바로 자동 태그 붙이기 (claude -p 1회 실행)">지금 태그 붙이기</button><button class="ghost copy" title="오늘 기록을 업무 로그용 텍스트로 복사">오늘 기록 복사</button></div>
+    <div class="pad-head"><h2>업무로그</h2><span class="hint">지금 무엇을 하고 있는지 시간과 함께 기록 · 오늘 기록만 표시 · <span class="logfile">업무로그 폴더의 날짜.md</span>에 자동 저장 · 태그를 고르지 않은 기록은 1시간마다 자동으로 태그</span><button class="ghost tag" title="태그 없는 기록에 지금 바로 자동 태그 붙이기 (claude -p 1회 실행)">지금 태그 붙이기</button><button class="ghost copy" title="오늘 기록을 업무 로그용 텍스트로 복사">오늘 기록 복사</button><button class="ghost todo" aria-pressed="false" title="켜면 오늘 기록을 모두 - [ ] 할 일로 바꾸고(종료된 기록은 - [x]), 새 기록도 - [ ]로 추가합니다. 끄면 모두 - 로 되돌립니다.">todo <b>OFF</b></button></div>
     <div class="day"></div>
     <ol class="entries"></ol>
     <div class="compose">
@@ -302,6 +307,7 @@
         <option value="run">코드 실행</option>
         <option value="question">질문</option>
         <option value="idea">아이디어</option>
+        <option value="meeting">회의</option>
       </select>
       <label class="now" for="log-entry">지금 시간 <b>--:--</b></label>
       <div class="field">
@@ -309,7 +315,7 @@
         <button class="send" title="기록 (Enter)" disabled>⏎</button>
       </div>
     </div>
-    <div class="row"><span class="kbd">Enter로 기록 · 태그는 기록마다 자동으로 돌아감 · 오른쪽 숫자는 다음 기록까지 걸린 시간 · 수정에서 태그도 변경, Enter 저장, Esc 취소</span></div>
+    <div class="row"><span class="kbd">Enter로 기록 · 태그는 기록마다 자동으로 돌아감 · 오른쪽 숫자는 다음 기록까지 걸린 시간 · 종료로 지금 하는 일만 끝내기 ·수정에서 태그도 변경, Enter 저장, Esc 취소</span></div>
   </section>
 </main>
 <section id="termview" aria-label="세션 터미널">
@@ -707,7 +713,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) left = false; });
 
 // Keys match WORKLOG_KINDS in focus_one.py. "" is an entry waiting for the hourly auto-tagger.
 const WORKLOG_KINDS = {
-  ai_dev: "AI/개발", ai_study: "AI/개념공부/코드이해", run: "코드 실행", question: "질문", idea: "아이디어",
+  ai_dev: "AI/개발", ai_study: "AI/개념공부/코드이해", run: "코드 실행", question: "질문", idea: "아이디어", meeting: "회의",
 };
 const kindLabel = kind => WORKLOG_KINDS[kind] || "태그 대기";
 const two = n => String(n).padStart(2, "0");
@@ -723,14 +729,32 @@ const worklog = {
   kindSel: $("#log-kind"),
   addBtn: $("#log .compose .send"),
   tagBtn: $("#log .tag"),
+  todoBtn: $("#log .todo"),
+  todo: false,
   entries: [],
   editing: -1,
   async load() {
     const { status, data } = await api("/api/worklog").catch(() => ({ status: 0 }));
     if (status !== 200) return;
     this.setTagging(data.tagging);
+    this.setTodo(data.todo);
     if (data.file) $(".logfile", this.pad).title = data.file;
     if (this.editing < 0) { this.entries = data.entries; this.render(); }
+  },
+  setTodo(on) {
+    this.todo = !!on;
+    this.todoBtn.setAttribute("aria-pressed", String(this.todo));
+    $("b", this.todoBtn).textContent = this.todo ? "ON" : "OFF";
+  },
+  async toggleTodo() {
+    if (this.editing >= 0) await this.finishEdit(true);
+    this.todoBtn.disabled = true;
+    try {
+      const on = !this.todo;
+      if (await this.change({ action: "todo", on })) toast(on ? "오늘 기록을 - [ ] 할 일로 바꿨습니다." : "오늘 기록을 - 로 되돌렸습니다.");
+    } finally {
+      this.todoBtn.disabled = false;
+    }
   },
   setTagging(on) {
     this.tagBtn.disabled = !!on;
@@ -774,18 +798,24 @@ const worklog = {
         txt.textContent = e.text;
       }
       const next = this.entries[i + 1];
-      const mins = Math.max(0, (next ? minutesOf(next.time) : nowMin) - minutesOf(e.time));
+      const live = !e.end && !next;  // the entry running right now
+      const endMin = e.end ? minutesOf(e.end) : next ? minutesOf(next.time) : nowMin;
+      const mins = Math.max(0, endMin - minutesOf(e.time));
       const dur = document.createElement("span");
       dur.className = "dur";
-      dur.textContent = next ? fmtMins(mins) : `${fmtMins(mins)} 째`;
-      dur.classList.toggle("live", !next);
+      dur.textContent = live ? `${fmtMins(mins)} 째` : fmtMins(mins);
+      if (e.end) dur.title = `${e.time}~${e.end}`;
+      dur.classList.toggle("live", live);
       const acts = document.createElement("span");
       acts.className = "acts";
-      for (const [act, label] of [["edit", i === this.editing ? "저장" : "수정"], ["delete", "삭제"]]) {
+      const actList = [["edit", i === this.editing ? "저장" : "수정"], ["delete", "삭제"]];
+      if (live && i !== this.editing) actList.unshift(["end", "종료"]);
+      for (const [act, label] of actList) {
         const b = document.createElement("button");
         b.dataset.act = act;
         b.dataset.i = i;
         b.textContent = label;
+        if (act === "end") { b.className = "stop"; b.title = "지금 하는 일을 지금 시간으로 끝내기"; }
         acts.append(b);
       }
       dur.append(acts);
@@ -798,21 +828,26 @@ const worklog = {
   async change(body) {
     const { status, data } = await api("/api/worklog", body).catch(() => ({ status: 0, data: {} }));
     if (data.entries) this.entries = data.entries;
+    if (typeof data.todo === "boolean") this.setTodo(data.todo);
     if (status !== 200) toast(data.error || "기록하지 못했습니다.");
     this.render();
     return status === 200;
   },
   async add() {
     const text = this.input.value.trim();
-    if (!text) return;
+    if (!text || this.adding) return;  // Enter pressed again before the reply would add the entry twice
+    this.adding = true;
     this.addBtn.disabled = true;
     this.editing = -1;
-    if (await this.change({ action: "add", kind: this.kindSel.value, text })) {
-      this.input.value = "";
-      this.kindSel.value = "";  // the next entry is auto-tagged unless a tag is picked again
-      this.list.scrollTop = this.list.scrollHeight;
-    } else {
-      this.addBtn.disabled = false;
+    try {
+      if (await this.change({ action: "add", kind: this.kindSel.value, text })) {
+        this.input.value = "";
+        this.kindSel.value = "";  // the next entry is auto-tagged unless a tag is picked again
+        this.list.scrollTop = this.list.scrollHeight;
+      }
+    } finally {
+      this.adding = false;
+      this.addBtn.disabled = !this.input.value.trim();
     }
   },
   async finishEdit(save) {
@@ -839,25 +874,31 @@ const worklog = {
   copy() {
     const day = new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
     const now = hhmm(new Date());
+    const box = e => this.todo ? (e.end || e.check === "x" ? "[x] " : "[ ] ") : "";
     const lines = this.entries.map((e, i) =>
-      `- ${e.time}~${e.end || (this.entries[i + 1] || { time: now }).time} ${e.kind ? `[${WORKLOG_KINDS[e.kind]}] ` : ""}${e.text}`);
+      `- ${box(e)}${e.time}~${e.end || (this.entries[i + 1] || { time: now }).time} ${e.kind ? `[${WORKLOG_KINDS[e.kind]}] ` : ""}${e.text}`);
     navigator.clipboard.writeText(`## ${day} 업무로그\n` + lines.join("\n"))
       .then(() => toast("오늘 기록을 복사했습니다."), () => toast("복사하지 못했습니다. 브라우저 권한을 확인하세요."));
   },
 };
 worklog.input.addEventListener("input", () => { worklog.addBtn.disabled = !worklog.input.value.trim(); });
 worklog.input.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); worklog.add(); }
+  // keyCode 229: the Enter that only confirms a Korean (IME) composition
+  if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); worklog.add(); }
 });
 worklog.addBtn.addEventListener("click", () => worklog.add());
 worklog.kindSel.addEventListener("change", () => worklog.input.focus());
 worklog.tagBtn.addEventListener("click", () => worklog.tagNow());
+worklog.todoBtn.addEventListener("click", () => worklog.toggleTodo());
 $(".copy", worklog.pad).addEventListener("click", () => worklog.copy());
 worklog.list.addEventListener("click", async e => {
   const b = e.target.closest(".acts button");
   if (!b) return;
   const i = Number(b.dataset.i);
-  if (b.dataset.act === "delete") {
+  if (b.dataset.act === "end") {
+    if (worklog.editing >= 0) await worklog.finishEdit(true);
+    worklog.change({ action: "end", index: i, entry: worklog.entries[i] });
+  } else if (b.dataset.act === "delete") {
     worklog.editing = -1;
     worklog.change({ action: "delete", index: i, entry: worklog.entries[i] });
   } else if (i === worklog.editing) {
@@ -875,7 +916,7 @@ worklog.list.addEventListener("keydown", e => {
 });
 
 // ---------------------------------------------------------------- session terminals
-// On Windows the server runs each session in a pseudo console; its screen is streamed here (long poll) and
+// The server runs each session in a pseudo terminal; its screen is streamed here (long poll) and
 // drawn with xterm.js, so sessions open as tabs inside this page, e.g. inside Obsidian's Custom Frames pane.
 const KIND_LABEL = { simple: "단순처리", learning: "학습" };
 // Light gray screen with black text. ANSI colors are darkened to stay readable on it;
@@ -916,6 +957,8 @@ function ensureTerm(info) {
   return s;
 }
 
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
 function termKey(s, e) {
   if (e.type !== "keydown") return true;
   const mod = e.ctrlKey || e.metaKey;
@@ -924,7 +967,10 @@ function termKey(s, e) {
     s.term.clearSelection();
     return false;
   }
-  if (mod && !e.altKey && e.key.toLowerCase() === "v") return false;  // the browser pastes; xterm sends it on
+  // The browser's paste key (⌘V on macOS, Ctrl+V elsewhere): the browser pastes and xterm sends it on.
+  // On macOS Ctrl+V goes to the session, where Claude Code pastes an image from the clipboard.
+  const pasteKey = IS_MAC ? e.metaKey && !e.ctrlKey : mod;
+  if (pasteKey && !e.altKey && e.key.toLowerCase() === "v") return false;
   if (e.key === "Enter" && e.shiftKey && !mod) {  // newline in Claude Code's prompt (same as Alt+Enter)
     e.preventDefault();
     sendInput(s, "\x1b\r");
